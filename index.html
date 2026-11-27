@@ -368,7 +368,8 @@ body:has(.pain.rx) main#app{max-width:none;padding:0}
 @media (max-width:1059px){.rx-case{font-size:14px}.rx-zl{display:none}}
 .pc-grid{display:grid;grid-template-columns:minmax(300px,.8fr) 1.4fr;gap:16px;align-items:start}@media(max-width:960px){.pc-grid{grid-template-columns:1fr}}
 .pc-tabs button{font-size:16px}.pc-form h3{margin:18px 0 6px;font-size:17px}.pc-form h3:first-child{margin-top:0}.pc-form select,.pc-form input[type=date]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
-.pc-cb{display:block;padding:6px 0;font-size:15px;line-height:1.35;cursor:pointer}.pc-cb input{margin-right:6px;transform:scale(1.2)}.pc-cb.off{opacity:.55;cursor:not-allowed}
+.pc-cb{display:block;padding:6px 0;font-size:15px;line-height:1.35;cursor:pointer}
+.pc-need{border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;margin:4px 0 8px}.pc-need.ok{border-color:#16A34A;background:rgba(22,163,74,.08)}.pc-need.no{border-color:#D97706;background:rgba(217,119,6,.08)}.pc-need ul{margin:4px 0 0 18px;padding:0}.pc-need p{margin:4px 0}.pc-cb input{margin-right:6px;transform:scale(1.2)}.pc-cb.off{opacity:.55;cursor:not-allowed}
 .pc-q{border-top:1px solid var(--line);padding:10px 0;font-size:15px}.pc-o{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}.pc-o label{font-weight:700;font-size:15px}
 .pc-bar{display:flex;gap:10px;flex-wrap:wrap;padding:12px}.pc-bar button{font-size:15px;padding:8px 14px}
 .pc-ck{list-style:none;margin:6px 0 0;padding:0}.pc-ck li{padding:4px 0;font-size:15px}.pc-ck li.ok{color:var(--ink)}.pc-ck li.no{color:#B45309;font-weight:700}
@@ -1156,12 +1157,12 @@ const PC_PRZ=[["","Escolha o prazo"],["24 horas","24 horas"],["48 horas","48 hor
 const pcD=s=>s?new Date(s+"T00:00:00Z"):null;
 const pcBRd=s=>s?s.split("-").reverse().join("/"):"__/__/____";
 function pcSig(S,P){
- const g=S.sig,tx=g.tx.filter(k=>P.includes(k)),has=k=>tx.includes(k),vic=["v1","v2","v3"].filter(has);
+ const g=S.sig,tx=PC_SIGTX.filter(k=>P.includes(k)),has=k=>tx.includes(k),vic=["v1","v2","v3"].filter(has);
  const fu=PC_FUN.filter(f=>g.fund.includes(f[0])),pe=PC_PED.filter(p=>g.ped.includes(p[0]));
  let h=`<p class="pc-c"><b>EXCELENTÍSSIMO(A) SENHOR(A) DOUTOR(A) JUIZ(A) DE DIREITO DA VARA CRIMINAL (FICTÍCIA)</b></p><p>Inquérito Policial nº 0001/2026 (fictício)</p>`;
  h+=`<p>A AUTORIDADE POLICIAL, vem respeitosamente à presença de Vossa Excelência${fu.length?`, com fundamento no ${fu.map(f=>f[3]).join(", ")},`:`, com fundamento <i>[escolha os fundamentos]</i>,`} formular PEDIDO DE AFASTAMENTO DE SIGILO DE DADOS DE TRANSAÇÕES COM CRIPTOATIVOS pelos seguintes fundamentos fáticos e jurídicos:</p>`;
  h+=`<h3>I. Dos fatos</h3>`;
- if(!tx.length)h+=`<p><i>Marque as transações que sustentam o pedido.</i></p>`;
+ if(!tx.length)h+=`<p><i>Plote no Rastreador as transações das vítimas e do elo com a CryptoBuster.</i></p>`;
  else{if(vic.length)h+=`<p>Em 21 e 22/10/2026, três vítimas enviaram, ao todo, ${pcBR(pcSum(vic))} USDT ao endereço de depósito exibido pela plataforma AurumX, conforme os boletins de ocorrência (23 e 24/10/2026) e as transações abaixo.</p>`;
   if(has("m1")||has("m3"))h+=`<p>O rastreio mostra que o endereço de depósito repassou ${pcBR(pcSum(["m1","m3"].filter(has)))} USDT a uma carteira própria${has("m2")||has("m4")?`, a qual depositou ${pcBR(pcSum(["m2","m4"].filter(has)))} USDT, minutos depois, em endereço atribuído à CryptoBuster, cuja PSAV comunicou ao COAF a conta nº CB-40871`:""}.</p>`;
   h+=pcTable(tx,"gmt3")}
@@ -1173,12 +1174,11 @@ function pcSig(S,P){
  h+=`<p>Para garantir celeridade, pede-se que a decisão seja expedida com força de ofício, que se fixe o prazo acima, sob pena de multa diária de R$ 10.000,00, e que ${g.email?"seja autorizada a autoridade policial a enviar o ofício e receber as respostas por correio eletrônico institucional":"<i>[autorização para envio por e-mail institucional]</i>"}.</p>`;
  return h+pcSign()}
 function pcSigCheck(S,P){
- const g=S.sig,c=[],has=k=>g.tx.includes(k)&&P.includes(k);
+ const g=S.sig,c=[],has=k=>P.includes(k);
  c.push(pcOk(g.emp==="cb",g.emp==="cb"?"Empresa certa: a CryptoBuster foi atribuída ao endereço de depósito":(g.emp==="mx"?"Meridiana é estrangeira: a ordem brasileira não a alcança; use cooperação":(g.emp?"Essa empresa não é a destinatária do depósito da carteira comunicada":"Escolha a empresa destinatária"))));
- c.push(pcOk(has("m2")&&has("m4"),has("m2")&&has("m4")?"Cita os dois depósitos na CryptoBuster, com hash, data e hora":"Cite os dois depósitos na CryptoBuster (ligação com a empresa)"));
- c.push(pcOk(has("m1")&&has("m3"),has("m1")&&has("m3")?"Cita os repasses do coletor à carteira própria":"Falta o elo: repasses do coletor à carteira própria"));
- c.push(pcOk(["v1","v2","v3"].some(has),["v1","v2","v3"].some(has)?"Cita as transações das vítimas (origem do crime)":"Falta a origem do crime: transações das vítimas"));
- const ex=g.tx.filter(k=>P.includes(k)&&!["v1","v2","v3","m1","m2","m3","m4"].includes(k));c.push(pcOk(!ex.length,ex.length?`${ex.length} transação(ões) não pertinente(s) a este pedido (ponte, swap, destino ou taxas): peça só o necessário`:"Só transações pertinentes ao pedido"));
+ c.push(pcOk(has("m2")&&has("m4"),has("m2")&&has("m4")?"Cita os dois depósitos na CryptoBuster, com hash, data e hora":"Plote no Rastreador os dois depósitos na CryptoBuster (ligação com a empresa)"));
+ c.push(pcOk(has("m1")&&has("m3"),has("m1")&&has("m3")?"Cita os repasses do coletor à carteira própria":"Falta o elo: plote os repasses do coletor à carteira própria"));
+ c.push(pcOk(["v1","v2","v3"].some(has),["v1","v2","v3"].some(has)?"Cita as transações das vítimas (origem do crime)":"Falta a origem do crime: plote as transações das vítimas"));
  const rg=PC_FUN.filter(f=>f[2]&&!g.fund.includes(f[0])),wr=PC_FUN.filter(f=>!f[2]&&g.fund.includes(f[0]));
  c.push(pcOk(!rg.length&&!wr.length&&g.fund.length,wr.length?`Fundamento que não trata de afastamento de sigilo: ${wr.map(f=>f[1].split(" (")[0]).join("; ")}`:(rg.length?`Faltam fundamentos: ${rg.map(f=>f[1].split(" (")[0]).join("; ")}`:"Fundamentos completos")));
  const pw=PC_PED.filter(p=>!p[2]&&g.ped.includes(p[0]));
@@ -1194,9 +1194,8 @@ function pcSigCheck(S,P){
  return c}
 function pcSigForm(S,P){const g=S.sig;
  const cb=(pth,v,txt,on,dis)=>`<label class="pc-cb${dis?" off":""}"><input type="checkbox" data-pcl="${pth}" value="${v}"${on?" checked":""}${dis?" disabled":""}> ${txt}</label>`;
- const tx=P.filter(k=>!/^(lab)/.test(k)).map(k=>PCk(k)).sort((a,b)=>a.utc.localeCompare(b.utc));
  return `<h3>Empresa destinatária</h3><select data-pcs="sig.emp">${PC_EMP.map(e=>`<option value="${e[0]}"${g.emp===e[0]?" selected":""}>${e[1]}</option>`).join("")}</select>
- <h3>Transações que sustentam o pedido</h3><p class="small">Vêm do Rastreador.</p>${tx.length?tx.map(t=>cb("sig.tx",t.k,`${pcZ(t.utc,"gmt3")} · ${pcVal(t)} · ${esc(pcNm(t.de))} → ${esc(pcNm(t.para))}`,g.tx.includes(t.k))).join(""):`<div class="hint">Nenhuma transação no gráfico. Plote no Rastreador.</div>`}
+ ${pcNeed(PC_SIGTX,P,"Transações que sustentam o pedido")}
  <h3>Fundamentos</h3>${PC_FUN.map(f=>cb("sig.fund",f[0],f[1],g.fund.includes(f[0]))).join("")}
  <h3>Pedidos</h3>${PC_PED.map(p=>cb("sig.ped",p[0],p[1],g.ped.includes(p[0]))).join("")}
  <h3>Período, prazo e envio</h3><div class="row"><label>De<input type="date" data-pcs="sig.ini" value="${g.ini}"></label><label>Até<input type="date" data-pcs="sig.fim" value="${g.fim}"></label><label>Prazo<select data-pcs="sig.prazo">${PC_PRZ.map(e=>`<option value="${e[0]}"${g.prazo===e[0]?" selected":""}>${e[1]}</option>`).join("")}</select></label></div>
@@ -1206,13 +1205,17 @@ function pcSigForm(S,P){const g=S.sig;
 const PC_EV=[["bo","Boletins de ocorrência das três vítimas (hashes e valores)","bo"],["site","Site AurumX: investimento falso, saldo e rendimento só na tela",null],["pad","Padrão de coletor: três vítimas enviam ao mesmo endereço, que repassa em seguida",null],["conv","Fracionamento e conversão em minutos por ponte e swap (hashes de entrada e saída)",null],["coaf","Comunicação ao COAF sobre depósitos na PSAV","coaf"],["rel","Relatório de rastreio (anexo)",null]];
 const PC_TP=[["frz","Congelar o endereço (lista de bloqueio) e manter o saldo retido",1,"freeze the address (blacklist) and keep the balance on hold","incluir o congelamento (lista de bloqueio) do endereço e a manutenção do saldo retido"],["inf","Confirmar por escrito a data, a hora e o hash do bloqueio",1,"confirm in writing the date, time and hash of the freeze","confirmar por escrito a data, a hora e o hash do bloqueio"],["pre","Preservar os registros relativos ao endereço",1,"preserve the records relating to the address","preservar os registros relativos ao endereço"],["des","Destruir os fundos e reemitir à autoridade",0,"destroy the funds and reissue them to the authority","destruir os fundos e reemiti-los à autoridade"],["res","Restituir imediatamente às vítimas",0,"return the funds immediately to the victims","restituir imediatamente às vítimas"]];
 const PC_CHAIN=["v1","v2","v3","b1","b2","s1","s2","c1","c2"];
+const PC_SIGTX=["v1","v2","v3","m1","m2","m3","m4"];
+const pcNeed=(keys,P,tit)=>{const ok=keys.filter(k=>P.includes(k)),miss=keys.filter(k=>!P.includes(k));
+ const nm=k=>{const t=PCk(k);return `${esc(pcNm(t.de).split(" (")[0])} → ${esc(pcNm(t.para).split(" (")[0])}, ${pcZ(t.utc,"gmt3").slice(0,16)}`};
+ return `<h3>${tit}</h3><div class="pc-need ${miss.length?"no":"ok"}"><b>${miss.length?"⚠":"✓"} ${ok.length} de ${keys.length} no gráfico</b><p class="small">As transações entram na peça sozinhas, a partir do gráfico do Rastreador. Não há nada para marcar aqui.</p>${miss.length?`<p class="small">Plote no Rastreador:</p><ul class="small">${miss.map(k=>`<li>${nm(k)}</li>`).join("")}</ul>`:""}</div>`};
 const pcAtv=[["","Escolha rede e ativo"],["USDT·ETH","USDT · rede Ethereum"],["USDT·TRX","USDT · rede Tron"],["USDC·ETH","USDC · rede Ethereum"]];
 const pcBal=a=>{let b=0;for(const t of DATA.txs){if(t.ativo!=="USDT"||t.rede!=="eth")continue;if(t.para.toLowerCase()===a.toLowerCase())b+=t.valor;if(t.de.toLowerCase()===a.toLowerCase())b-=t.valor}return b};
 const pcEthAddrs=P=>{const s=new Set();P.forEach(k=>{const t=PCk(k);if(t&&t.rede==="eth"){s.add(t.de);s.add(t.para)}});return [...s]};
 const pcEvOn=(S,id,P,av)=>S.tet.ev.includes(id)&&av(id,P);
-const pcEvAv=(id,P)=>{const e=PC_EV.find(x=>x[0]===id);if(!e)return false;if(e[2]&&!PC.pres&&!codes()[e[2]])return false;if(id==="pad")return ["v1","v2","v3"].every(k=>P.includes(k));if(id==="conv")return ["b1","s1"].every(k=>P.includes(k));return true};
+const pcEvAv=(id,P)=>!!PC_EV.find(x=>x[0]===id);
 function pcTet(S,P,en){
- const g=S.tet,tx=g.tx.filter(k=>P.includes(k)),has=k=>tx.includes(k),vic=["v1","v2","v3"].filter(has),tot=pcSum(vic);
+ const g=S.tet,tx=PC_CHAIN.filter(k=>P.includes(k)),has=k=>tx.includes(k),vic=["v1","v2","v3"].filter(has),tot=pcSum(vic);
  const ad=g.addr||"",bal=ad?pcBal(ad):0,fee=pcSum(["b1","s1"].filter(has))-pcSum(["b2","s2"].filter(has));
  const ev=PC_EV.filter(e=>pcEvOn(S,e[0],P,pcEvAv)),pe=PC_TP.filter(p=>g.ped.includes(p[0]));
  const AT={"USDT·ETH":"USDT · Ethereum","USDT·TRX":"USDT · Tron","USDC·ETH":"USDC · Ethereum"}[g.ativo]||"";
@@ -1222,7 +1225,7 @@ function pcTet(S,P,en){
   h+=`<p><b>Assunto:</b> congelamento (lista de bloqueio) de endereço que mantém saldo de origem criminosa rastreada. <b>Solicitante:</b> autoridade policial, Inquérito Policial nº 0001/2026 (fictício). <b>Contato oficial:</b> delegado@policia.example (fictício).</p>`;
   h+=`<h3>1. Endereço e ativo</h3><p>Endereço: <span class="pc-h">${ad||"[escolha o endereço]"}</span><br>Rede e ativo: ${AT||"[escolha]"}${/USDT·ETH/.test(g.ativo)?`<br>Contrato do USDT consultado: <span class="pc-h">${DATA.tokens.eth.addr}</span>`:""}<br>Saldo observado no explorador: <b>${ad?B(bal)+" USDT":"—"}</b></p>`;
   h+=`<h3>2. Resumo do crime</h3><p>Golpe de falso investimento (plataforma AurumX, aurumx.example). ${vic.length?`${vic.length} vítimas enviaram ${B(tot)} USDT ao endereço de depósito exibido no site, sem possibilidade de saque.`:"<i>Cite as transações das vítimas.</i>"}</p>`;
-  h+=`<h3>3. Rastreio dos fundos até o endereço (horários em UTC)</h3>${tx.length?pcTable(tx,"utc",false):"<p><i>Marque as transações do caminho.</i></p>"}${has("b1")||has("s1")?`<p class="pc-n">Passagem de rede (Tron para Ethereum): operações com entradas de hash <span class="pc-h">${DATA.ids.bridge}</span> (Ponte Atlas) e <span class="pc-h">${DATA.ids.swap}</span> (NexoFloat).</p>`:""}`;
+  h+=`<h3>3. Rastreio dos fundos até o endereço (horários em UTC)</h3>${tx.length?pcTable(tx,"utc",false):"<p><i>Plote no Rastreador o caminho das vítimas ao endereço.</i></p>"}${has("b1")||has("s1")?`<p class="pc-n">Passagem de rede (Tron para Ethereum): operações com entradas de hash <span class="pc-h">${DATA.ids.bridge}</span> (Ponte Atlas) e <span class="pc-h">${DATA.ids.swap}</span> (NexoFloat).</p>`:""}`;
   h+=`<h3>4. Conciliação</h3><p>${vic.length===3&&has("b1")&&has("b2")&&has("s1")&&has("s2")?`Recebido das vítimas: ${B(tot)} USDT. Taxas retidas pela ponte e pelo swap: ${B(fee)} USDT. Saldo esperado no destino: ${B(tot-fee)} USDT. Saldo observado: ${ad?B(bal):"—"} USDT.`:"<i>Cite as transações das vítimas, da ponte e do swap para conciliar valores.</i>"}</p>`;
   h+=`<h3>5. Elementos da origem criminosa</h3><ul>${ev.length?ev.map(e=>`<li>${esc(e[1])}</li>`).join(""):"<li><i>Marque os elementos que provam a origem criminosa.</i></li>"}</ul>`;
   h+=`<h3>6. Pedido</h3><p>Base legal: poder requisitório do delegado de polícia (Lei 12.830/2013, art. 2º, §2º; Lei 12.850/2013, art. 15), prevenção e repressão à lavagem de dinheiro (Lei 9.613/1998, arts. 9º, 10 e 17-B) e diretrizes da prestação de serviços de ativos virtuais (Lei 14.478/2022, art. 4º, III e IV).</p><p>Requer-se que a emissora:</p><ol class="pc-l">${pe.length?pe.map(p=>`<li>${esc(p[4])};</li>`).join(""):"<li><i>Marque os pedidos.</i></li>"}</ol><p>Liberação, destruição ou reemissão dependerão de ordem judicial específica.</p>`;
@@ -1233,7 +1236,7 @@ function pcTet(S,P,en){
   h+=`<p><b>Subject:</b> freeze (blacklist) of an address holding traced proceeds of crime. <b>Requesting party:</b> police authority, Police Inquiry no. 0001/2026 (fictional). <b>Official contact:</b> delegado@policia.example (fictional).</p>`;
   h+=`<h3>1. Address and asset</h3><p>Address: <span class="pc-h">${ad||"[choose the address]"}</span><br>Network and asset: ${AT?AT.replace("rede","network"):"[choose]"}${/USDT·ETH/.test(g.ativo)?`<br>USDT contract consulted: <span class="pc-h">${DATA.tokens.eth.addr}</span>`:""}<br>Balance observed on the explorer: <b>${ad?B(bal)+" USDT":"—"}</b></p>`;
   h+=`<h3>2. Summary of the crime</h3><p>Fake investment scam (AurumX platform, aurumx.example). ${vic.length?`${vic.length} victims sent ${B(tot)} USDT to the deposit address shown on the website, with no way to withdraw.`:"<i>Cite the victims' transactions.</i>"}</p>`;
-  h+=`<h3>3. Tracing of the funds to the address (times in UTC)</h3>${tx.length?pcTable(tx,"utc",true):"<p><i>Select the transactions of the path.</i></p>"}${has("b1")||has("s1")?`<p class="pc-n">Cross-chain step (Tron to Ethereum): operations with entry hashes <span class="pc-h">${DATA.ids.bridge}</span> (Atlas Bridge) and <span class="pc-h">${DATA.ids.swap}</span> (NexoFloat).</p>`:""}`;
+  h+=`<h3>3. Tracing of the funds to the address (times in UTC)</h3>${tx.length?pcTable(tx,"utc",true):"<p><i>Plot the path from the victims to the address in the tracer.</i></p>"}${has("b1")||has("s1")?`<p class="pc-n">Cross-chain step (Tron to Ethereum): operations with entry hashes <span class="pc-h">${DATA.ids.bridge}</span> (Atlas Bridge) and <span class="pc-h">${DATA.ids.swap}</span> (NexoFloat).</p>`:""}`;
   h+=`<h3>4. Reconciliation</h3><p>${vic.length===3&&has("b1")&&has("b2")&&has("s1")&&has("s2")?`Received from victims: ${B(tot)} USDT. Fees retained by the bridge and the swap: ${B(fee)} USDT. Expected balance at destination: ${B(tot-fee)} USDT. Observed balance: ${ad?B(bal):"—"} USDT.`:"<i>Cite the victims', bridge and swap transactions to reconcile amounts.</i>"}</p>`;
   const EVEN={bo:"Police reports of the three victims (hashes and amounts)",site:"AurumX website: fake investment, balance and yield shown only on screen",pad:"Collector pattern: three victims send to the same address, which forwards the funds right after",conv:"Splitting and conversion within minutes through a bridge and a swap (entry and exit hashes)",coaf:"Report to the financial intelligence unit on deposits at the exchange",rel:"Tracing report (attached)"};
   h+=`<h3>5. Evidence of criminal origin</h3><ul>${ev.length?ev.map(e=>`<li>${EVEN[e[0]]}</li>`).join(""):"<li><i>Select the items that prove criminal origin.</i></li>"}</ul>`;
@@ -1242,12 +1245,11 @@ function pcTet(S,P,en){
   h+=pcSign(true)}
  return h}
 function pcTetCheck(S,P){
- const g=S.tet,c=[],cited=g.tx.filter(k=>P.includes(k)),dest=DATA.addr.destino.toLowerCase();
+ const g=S.tet,c=[],cited=PC_CHAIN.filter(k=>P.includes(k)),dest=DATA.addr.destino.toLowerCase();
  c.push(pcOk(g.addr.toLowerCase()===dest,g.addr.toLowerCase()===dest?"Endereço certo: é onde está o saldo, parado desde 23/10":(g.addr?"Esse endereço não mantém o saldo da cadeia":"Escolha o endereço a congelar")));
  c.push(pcOk(g.ativo==="USDT·ETH",g.ativo==="USDT·ETH"?"Rede e ativo corretos (a lista de bloqueio da Ethereum é independente da Tron)":(g.ativo?"Rede ou ativo errado: o saldo é USDT na Ethereum":"Escolha rede e ativo")));
  const miss=PC_CHAIN.filter(k=>!cited.includes(k)),nm=k=>{const t=PCk(k);return `${pcNm(t.de).split(" (")[0]} → ${pcNm(t.para).split(" (")[0]}`};
- c.push(pcOk(!miss.length,miss.length?`Cadeia incompleta: ${miss.length===1?"falta 1 elo":"faltam "+miss.length+" elos"} (${miss.slice(0,3).map(nm).join("; ")}${miss.length>3?"…":""}). A emissora precisa ver o caminho contínuo das vítimas ao endereço`:"Cadeia contínua: das vítimas ao endereço, sem lacuna"));
- const ex=cited.filter(k=>!PC_CHAIN.includes(k));c.push(pcOk(!ex.length,ex.length?`${ex.length} transação(ões) fora do caminho dos fundos: tire para não confundir`:"Só transações do caminho dos fundos"));
+ c.push(pcOk(!miss.length,miss.length?`Cadeia incompleta: ${miss.length===1?"falta 1 elo":"faltam "+miss.length+" elos"} (${miss.slice(0,3).map(nm).join("; ")}${miss.length>3?"…":""}). Plote no Rastreador: a emissora precisa ver o caminho contínuo das vítimas ao endereço`:"Cadeia contínua: das vítimas ao endereço, sem lacuna"));
  const evok=pcEvOn(S,"bo",P,pcEvAv)&&pcEvOn(S,"pad",P,pcEvAv);c.push(pcOk(evok,evok?"Prova a origem criminosa: boletins e padrão de coletor":"Falta provar a origem criminosa: boletins e padrão de coletor (a emissora exige)"));
  const pw=PC_TP.filter(p=>!p[2]&&g.ped.includes(p[0]));c.push(pcOk(!pw.length,pw.length?`Pedido que exige ordem judicial: ${pw.map(p=>p[1]).join("; ")}`:"Pedido proporcional"));
  c.push(pcOk(g.ped.includes("frz"),g.ped.includes("frz")?"Pede o congelamento":"Falta o pedido de congelamento"));
@@ -1255,12 +1257,12 @@ function pcTetCheck(S,P){
  return c}
 function pcTetForm(S,P){const g=S.tet;
  const cb=(pth,v,txt,on,dis,note)=>`<label class="pc-cb${dis?" off":""}"><input type="checkbox" data-pcl="${pth}" value="${v}"${on?" checked":""}${dis?" disabled":""}> ${txt}${note?` <span class="small">${note}</span>`:""}</label>`;
- const tx=P.map(k=>PCk(k)).filter(t=>t&&!/^lab/.test(t.k)).sort((a,b)=>a.utc.localeCompare(b.utc)),ad=pcEthAddrs(P);
+ const ad=pcEthAddrs(P);
  return `<h3>Endereço a congelar</h3><select data-pcs="tet.addr"><option value="">Escolha o endereço</option>${ad.map(a=>`<option value="${a}"${g.addr===a?" selected":""}>${esc(pcNm(a))} · ${a.slice(0,8)}…${a.slice(-4)}</option>`).join("")}</select>
  <h3>Rede e ativo</h3><select data-pcs="tet.ativo">${pcAtv.map(e=>`<option value="${e[0]}"${g.ativo===e[0]?" selected":""}>${e[1]}</option>`).join("")}</select>
  ${g.addr?`<p class="small">Saldo observado: <b>${fmt(pcBal(g.addr))} USDT</b> (explorador).</p>`:""}
- <h3>Caminho dos fundos (das vítimas ao endereço)</h3><p class="small">Marque as transações que formam o percurso, na ordem do rastreio.</p>${tx.length?tx.map(t=>cb("tet.tx",t.k,`${pcZ(t.utc,"utc")} · ${pcVal(t)} · ${esc(pcNm(t.de))} → ${esc(pcNm(t.para))}`,g.tx.includes(t.k))).join(""):`<div class="hint">Nenhuma transação no gráfico. Plote no Rastreador.</div>`}
- <h3>Como provar a origem criminosa</h3>${PC_EV.map(e=>{const av=pcEvAv(e[0],P);return cb("tet.ev",e[0],e[1],g.ev.includes(e[0]),!av,av?"":"🔒 libere o documento no Cofre ou plote as transações")}).join("")}
+ ${pcNeed(PC_CHAIN,P,"Caminho dos fundos (das vítimas ao endereço)")}
+ <h3>Como provar a origem criminosa</h3>${PC_EV.map(e=>cb("tet.ev",e[0],e[1],g.ev.includes(e[0]))).join("")}
  <h3>O que pedir</h3>${PC_TP.map(p=>cb("tet.ped",p[0],p[1],g.ped.includes(p[0]))).join("")}`}
 
 // ===== página
@@ -1278,8 +1280,8 @@ function pcRefresh(){const S=pcGet(),P=pcPlot();const a=document.getElementById(
 function pcSetPath(S,p,v){const k=p.split(".");let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 function pcGab(){const g=rtGet();rtSet({tx:Object.keys(RT_TX),pos:g.pos||{},names:g.names||{}});const S=pcGet(),t=PC.tab;
  if(t==="rel"){PC_ST.forEach(s=>S.rel.cls[s[0]]=s[2])}
- if(t==="sig"){S.sig={emp:"cb",tx:["v1","v2","v3","m1","m2","m3","m4"],fund:PC_FUN.filter(f=>f[2]).map(f=>f[0]),ped:PC_PED.filter(p=>p[2]).map(p=>p[0]),ini:"2026-09-01",fim:"2026-12-31",prazo:"48 horas",email:true}}
- if(t==="tet"){S.tet={addr:DATA.addr.destino,ativo:"USDT·ETH",tx:PC_CHAIN.slice(),ev:["bo","site","pad","conv","rel"],ped:["frz","inf","pre"]}}
+ if(t==="sig"){S.sig={emp:"cb",tx:[],fund:PC_FUN.filter(f=>f[2]).map(f=>f[0]),ped:PC_PED.filter(p=>p[2]).map(p=>p[0]),ini:"2026-09-01",fim:"2026-12-31",prazo:"48 horas",email:true}}
+ if(t==="tet"){S.tet={addr:DATA.addr.destino,ativo:"USDT·ETH",tx:[],ev:["bo","site","pad","conv","rel"],ped:["frz","inf","pre"]}}
  pcSave(S)}
 const PC_DOCCSS="body{margin:0;background:#E2E8F0;font-family:Arial,sans-serif}.pc-wrap{max-width:900px;margin:0 auto;padding:16px}.pc-act{display:flex;gap:10px;align-items:center;margin-bottom:12px}.pc-act button{font:700 15px Arial;padding:10px 18px;border:0;border-radius:10px;background:#0B4A5E;color:#fff;cursor:pointer}.pc-act span{font-size:13px;color:#475569}\n.pc-paper{background:#fff;color:#111;font:15px/1.55 Georgia,\"Times New Roman\",serif;padding:34px 40px;border:1px solid #CBD5E1;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.14);overflow-wrap:anywhere}\n.pc-paper h2.pc-title{text-align:center;font:700 19px Georgia,serif;margin:14px 0 2px;color:#111}.pc-paper h3{font:700 16px Georgia,serif;margin:18px 0 6px;color:#111}.pc-paper h4{font:700 15px Georgia,serif;margin:12px 0 4px;color:#111}.pc-paper p{margin:6px 0}.pc-paper ul,.pc-paper ol{margin:4px 0 4px 20px;padding:0}\n.pc-top{text-align:center;font-size:13px;line-height:1.35}.pc-fic{display:inline-block;margin-top:6px;border:1px solid #B91C1C;color:#B91C1C;font:700 11px Arial,sans-serif;padding:2px 8px;letter-spacing:.05em}.pc-sub{text-align:center;color:#444;margin:0 0 10px}.pc-c{text-align:center}\n.pc-t{width:100%;border-collapse:collapse;font:12px/1.35 Arial,sans-serif;margin:6px 0}.pc-t th,.pc-t td{border:1px solid #94A3B8;padding:4px 6px;vertical-align:top;text-align:left;color:#111}.pc-t th{background:#E2E8F0}.pc-r{white-space:nowrap;text-align:right!important}\n.pc-h{font:11px \"Courier New\",monospace;word-break:break-all}.pc-h a{color:#0B4A5E;font-weight:400}.pc-n{font-size:13px;color:#333}.pc-sign{margin-top:28px}.pc-paper i{color:#B45309}\n.pc-fig{margin:10px auto;border:1px solid #CBD5E1;border-radius:6px;padding:6px;background:#fff;break-inside:avoid}.pc-fig svg{display:block;width:100%;height:auto}.pc-cap{font:12px Arial,sans-serif;color:#334155;text-align:center;margin-top:4px}\n@media print{body{background:#fff}.pc-act{display:none}.pc-wrap{padding:0;max-width:none}.pc-paper{box-shadow:none;border:0;padding:0}}";
 const PC_NOME={rel:"Relatorio_de_rastreio",sig:"Pedido_de_afastamento_de_sigilo",tet:"Pedido_de_congelamento"};
