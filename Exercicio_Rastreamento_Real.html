@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastreamento de criptoativos — questão e gabarito</title>
+<style>
+:root{--ink:#123047;--muted:#526878;--accent:#226b94;--paper:#edf3f6;--line:#ccdce6;--white:#fff;--amber:#99531c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--ink);color:var(--white);padding:48px 28px 40px}header>div,main{max-width:1000px;margin:auto}.eyebrow{margin:0 0 12px;font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:#a8d4ed}h1,h2,h3{font-family:"Trebuchet MS",sans-serif;line-height:1.2}h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:760px;margin:0 0 15px;font-weight:700}header p:last-child{color:#c7dce8;margin:0;max-width:660px}main{padding:28px 24px 56px}.tabs{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:0}.tab{font:inherit;font-weight:700;padding:14px 25px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);cursor:pointer;position:relative;bottom:-2px;border-bottom:3px solid transparent}.tab[aria-selected=true]{color:var(--accent);background:var(--white);border-bottom-color:var(--accent)}.tab:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--amber);outline-offset:4px}.panel{padding:32px 38px;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;box-shadow:0 8px 30px #12304708}.panel[hidden]{display:none}h2{font-size:1.65rem;margin:0 0 22px}h3{font-size:1.2rem;margin:34px 0 16px}p{margin:0 0 17px}a{color:var(--accent);text-underline-offset:3px}code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.86em;overflow-wrap:anywhere;word-break:break-word}strong{font-weight:700}.start{padding:22px;background:#eff7fc;border-left:4px solid var(--accent);margin:24px 0}.start p:last-child{margin:0}.hash{display:block;background:var(--white);padding:14px;border:1px solid var(--line);margin:14px 0 0;font-size:.9rem}.tasks{padding-left:24px}.tasks li{padding:0 0 15px 8px}.tasks li::marker{color:var(--accent);font-weight:700}.deliver{border-top:1px solid var(--line);padding-top:22px;margin-top:20px}.tools{font-size:.93rem;color:var(--muted);margin-top:24px}table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:.93rem;table-layout:fixed}th,td{text-align:left;padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--paper)}th:first-child,td:first-child{width:34%}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f7fafc}ul{padding-left:24px}li{margin-bottom:9px}.note{padding:18px 20px;border-left:3px solid var(--amber);background:#fbf5ee;margin:22px 0}.note p:last-child{margin:0}.flow{display:flex;align-items:stretch;gap:10px;padding:0;margin:0 0 30px;list-style:none}.flow li{flex:1;margin:0;background:var(--paper);border-top:3px solid var(--accent);padding:15px}.flow b{display:block}.flow small{color:var(--muted)}.source{font-size:.92rem}.date{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:30px;margin-bottom:0}footer{text-align:center;font-size:.8rem;color:var(--muted);padding-top:22px}noscript p{margin:0;background:#fff1d6;padding:16px;text-align:center}
+@media(max-width:640px){header{padding:32px 20px}main{padding:20px 12px 35px}.panel{padding:25px 18px}.tab{padding:12px 20px}.flow{flex-direction:column}.flow li{padding:12px 15px}th,td{padding:10px 8px}th:first-child,td:first-child{width:36%}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:var(--ink);padding:0 0 20px}header p:last-child,.eyebrow{color:var(--muted)}main{padding:0;max-width:none}.tabs,footer{display:none}.panel{padding:0;border:0;box-shadow:none}a{color:inherit}h3{break-after:avoid}tr,.note{break-inside:avoid}}
+.note:not([open]){background:#f7fafc;border-left-color:var(--line);padding:12px 18px}.note summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--muted)}.note-content{padding-top:16px}
+</style>
+</head>
+<body>
+<header><div><p class="eyebrow">Exercício prático · Criptoativos</p><h1>Rastreamento através de uma bridge</h1><p>Comece com uma transação na TRON e acompanhe o caminho dos ativos.</p></div></header>
+<noscript><p>Ative o JavaScript para alternar entre a questão e o gabarito.</p></noscript>
+<main>
+<div class="tabs" role="tablist" aria-label="Conteúdo do exercício">
+<button class="tab" id="tab-questao" type="button" role="tab" aria-selected="true" aria-controls="questao" tabindex="0">Questão</button>
+<button class="tab" id="tab-gabarito" type="button" role="tab" aria-selected="false" aria-controls="gabarito" tabindex="-1">Gabarito</button>
+</div>
+<section class="panel" id="questao" role="tabpanel" aria-labelledby="tab-questao" tabindex="0">
+<h2>Exercício de rastreamento de criptoativos</h2>
+<p>Você deverá acompanhar uma movimentação de criptoativos que começou na rede <strong>TRON</strong> e passou pela <strong>Bridgers</strong> para outra blockchain.</p>
+<div class="start"><p><strong>Ponto de partida</strong></p><p>Localize no <strong>TRONSCAN</strong> a seguinte transação, realizada em <strong>11/11/2026, às 01:25:15 UTC</strong>:</p><code class="hash">bc0a01cf14daa0015fca2f61acd4b82dd00d8d5cd3c8db02534b4875af7b6d1b</code></div>
+<h3>O que você deve procurar</h3>
+<ol class="tasks">
+<li>Identifique o endereço que enviou os ativos, o ativo movimentado e o valor transferido para a Bridgers.</li>
+<li>Pesquise esse hash no <strong>Bridgers Explorer</strong> e descubra a rede de destino, o hash da transação de saída e o endereço que recebeu os ativos.</li>
+<li>Abra a transação no explorador da rede de destino e confirme o valor recebido.</li>
+<li>Consulte as movimentações desse endereço e localize a transferência realizada logo após o recebimento.</li>
+<li>Identifique o destinatário dessa transferência e verifique se há algum rótulo que o associe a uma corretora.</li>
+</ol>
+<div class="deliver"><h3>Entrega</h3><p>Apresente o caminho encontrado, indicando <strong>endereços, hashes, ativos, valores, datas e horários UTC</strong>, com os links das consultas que sustentam sua resposta.</p></div>
+<p class="tools">Ferramentas: <a href="https://tronscan.org/" target="_blank" rel="noopener noreferrer">TRONSCAN</a> · <a href="https://explorer.bridgers.xyz/" target="_blank" rel="noopener noreferrer">Bridgers Explorer</a> · <a href="https://etherscan.io/" target="_blank" rel="noopener noreferrer">Etherscan</a></p>
+</section>
+<section class="panel" id="gabarito" role="tabpanel" aria-labelledby="tab-gabarito" tabindex="0" hidden>
+<h2>Gabarito verificável</h2>
+<ol class="flow" aria-label="Resumo do percurso"><li><small>TRON · TX1</small><b>110 USDT</b>Entrada na Bridgers</li><li><small>Ethereum · TX2</small><b>108,76 USDT</b>Recebimento da bridge</li><li><small>Ethereum · TX3</small><b>100 USDT</b>Depósito atribuído à Bybit</li></ol>
+<h3>1. TX1 — entrada na Bridgers pela TRON</h3>
+<code class="hash">bc0a01cf14daa0015fca2f61acd4b82dd00d8d5cd3c8db02534b4875af7b6d1b</code>
+<table><thead><tr><th>Campo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Situação</td><td>Successful / Confirmed</td></tr><tr><td>Bloco</td><td>87895502</td></tr><tr><td>Horário UTC</td><td><strong>11/11/2026, 01:25:15</strong></td></tr>
+<tr><td>Origem — investigado 1</td><td><code>TXFkvSbAD5JETePJzwfPYgGc1HEcVwCabt</code></td></tr>
+<tr><td>Destinatário — contrato acionado</td><td><code>TJ4KeiGTvTX4wRUgLARiwr8rGLaurmVkdZ</code></td></tr>
+<tr><td>Ativo e quantidade</td><td><strong>110 USDT</strong>, padrão TRC-20</td></tr>
+<tr><td>Contrato do USDT</td><td><code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code></td></tr></tbody></table>
+<p>A transação chama o método <code>swap(address fromToken, string toToken, string destination, uint256 fromAmount, uint256 minReturnAmount)</code>. A decodificação da chamada mostra:</p>
+<ul><li><code>toToken</code>: <code>USDT(ERC20)|fhqq6m|0.015|bridgers|0</code></li><li><code>destination</code>: <code>0x7AdcfD21A5C189040D83CDCD43a1A2Ae0b96329d</code></li><li><code>fromAmount</code>: <code>110000000</code>, correspondente a <strong>110 USDT</strong>.</li><li><code>minReturnAmount</code>: <code>108760000</code>, correspondente a <strong>108,76 USDT</strong>.</li></ul>
+<p>Esses campos permitem descobrir a modalidade de saída e o beneficiário no Ethereum a partir da própria TX1.</p>
+<p class="source"><a href="https://tronscan.org/transaction/bc0a01cf14daa0015fca2f61acd4b82dd00d8d5cd3c8db02534b4875af7b6d1b/overview" target="_blank" rel="noopener noreferrer">Conferir TX1 e Method Calling no TRONSCAN ↗</a></p>
+<h3>2. Bridgers Explorer — prova da correlação crosschain</h3>
+<p>A pesquisa pelo hash da TX1 retornou um registro <strong>Success</strong>, contendo explicitamente:</p>
+<table><thead><tr><th>Campo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Deposit Hash — TX1</td><td><code>bc0a01cf14daa0015fca2f61acd4b82dd00d8d5cd3c8db02534b4875af7b6d1b</code></td></tr>
+<tr><td>Destination Hash — TX2</td><td><code>0xa35f3033829f016f94ba97f78174811249861cccb4ded2bc31e2f897231a34f9</code></td></tr>
+<tr><td>From Chain → To Chain</td><td>TRX → ETH</td></tr><tr><td>From</td><td><code>TXFkvSbAD5JETePJzwfPYgGc1HEcVwCabt</code></td></tr><tr><td>To</td><td><code>0x7AdcfD21A5C189040D83CDCD43a1A2Ae0b96329d</code></td></tr><tr><td>From Value</td><td><strong>110 USDT(TRON)</strong></td></tr><tr><td>To Value</td><td><strong>108,760000 USDT(ERC20)</strong></td></tr></tbody></table>
+<p>O explorador do serviço <strong>associa os dois hashes</strong>, e o beneficiário coincide com o parâmetro <code>destination</code> da TX1. Essa é a evidência de correlação, além da proximidade dos horários.</p>
+<p class="source"><a href="https://explorer.bridgers.xyz/#/search/bc0a01cf14daa0015fca2f61acd4b82dd00d8d5cd3c8db02534b4875af7b6d1b" target="_blank" rel="noopener noreferrer">Reproduzir a pesquisa no Bridgers Explorer ↗</a></p>
+<details class="note"><summary>Observação sobre horários e valores</summary><div class="note-content"><p>A data exibida pela bridge foi <strong>10/11/2026, 22:25:13 GMT−3</strong>, equivalente a <strong>11/11/2026, 01:25:13 UTC</strong>. Ela antecede em dois segundos o horário do bloco TRON; os registros devem ser preservados separadamente.</p><p>A diferença entre entrada e saída é <strong>1,24 USDT</strong>. A página consultada não discriminou sua composição. Não atribua esse valor integralmente a uma taxa específica.</p></div></details>
+<h3>3. TX2 — pagamento no Ethereum</h3>
+<code class="hash">0xa35f3033829f016f94ba97f78174811249861cccb4ded2bc31e2f897231a34f9</code>
+<table><thead><tr><th>Campo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Situação</td><td>Success</td></tr><tr><td>Bloco</td><td>26388389</td></tr><tr><td>Horário UTC</td><td><strong>11/11/2026, 01:26:47</strong></td></tr><tr><td>Remetente — campo From</td><td><code>0x04d6f7027aE7Ce52654aa21Bfb67802F0c9Ea303</code></td></tr><tr><td>Contrato acionado e origem dos USDT</td><td><code>0xc1d13492285eb664951E201BF7C80c7c6318a1b5</code></td></tr><tr><td>Beneficiário — investigado 2</td><td><code>0x7AdcfD21A5C189040D83CDCD43a1A2Ae0b96329d</code></td></tr><tr><td>Ativo e quantidade</td><td><strong>108,76 USDT</strong>, padrão ERC-20</td></tr><tr><td>Contrato do USDT</td><td><code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code></td></tr></tbody></table>
+<p>O evento <strong>Transfer</strong>, índice <strong>1196</strong>, registra <code>108760000</code> unidades do contrato de USDT para o beneficiário acima. O recebimento ocorreu <strong>1 minuto e 32 segundos após a TX1</strong>.</p>
+<p>A operação mantém o ativo denominado USDT, passando da representação TRC-20 para ERC-20.</p>
+<p class="source"><a href="https://etherscan.io/tx/0xa35f3033829f016f94ba97f78174811249861cccb4ded2bc31e2f897231a34f9" target="_blank" rel="noopener noreferrer">Conferir TX2 ↗</a> · <a href="https://etherscan.io/tx/0xa35f3033829f016f94ba97f78174811249861cccb4ded2bc31e2f897231a34f9#eventlog" target="_blank" rel="noopener noreferrer">Conferir eventos ↗</a></p>
+<h3>4. TX3 — envio ao depósito atribuído à Bybit</h3>
+<code class="hash">0x47b40fc1c276f995a0a03e385abc405098d516d5d3d4e7e3b3ba74c5a3847e7d</code>
+<table><thead><tr><th>Campo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Situação</td><td>Success</td></tr><tr><td>Bloco</td><td>26388392</td></tr><tr><td>Horário UTC</td><td><strong>11/11/2026, 01:27:23</strong></td></tr><tr><td>Origem dos USDT</td><td><code>0x7AdcfD21A5C189040D83CDCD43a1A2Ae0b96329d</code></td></tr><tr><td>Destinatário dos 100 USDT</td><td><code>0xb744cE404b35Dfbf22Bbf256680A5E4374742E82</code></td></tr><tr><td>Transferência principal</td><td><strong>100 USDT ERC-20</strong></td></tr><tr><td>Segunda transferência</td><td><strong>0,027329 USDT</strong> para <code>0x4337Ff05c84B9A80Ea0a78dBE7B8E102F66d4c08</code></td></tr></tbody></table>
+<p>O evento <strong>Transfer 1612</strong> comprova os <strong>100 USDT</strong> ao depósito. O evento <strong>Transfer 1613</strong> e o evento <strong>UserOperationSponsored</strong> registram os <strong>0,027329 USDT</strong> pagos no mecanismo de patrocínio de gás. A TX3 ocorreu <strong>36 segundos após a TX2</strong>.</p>
+<p class="source"><a href="https://etherscan.io/tx/0x47b40fc1c276f995a0a03e385abc405098d516d5d3d4e7e3b3ba74c5a3847e7d" target="_blank" rel="noopener noreferrer">Conferir TX3 ↗</a> · <a href="https://etherscan.io/tx/0x47b40fc1c276f995a0a03e385abc405098d516d5d3d4e7e3b3ba74c5a3847e7d#eventlog" target="_blank" rel="noopener noreferrer">Conferir eventos ↗</a></p>
+<details class="note"><summary>Observação sobre o envio no Ethereum</summary><div class="note-content"><p><strong>Ponto didático:</strong> essa transação utiliza Account Abstraction. O campo principal <code>From</code> mostra o bundler Pimlico, <code>0x43373008077485193Bb7Bc36ac3Ce0F5f315383C</code>, que interage com o Entry Point <code>0x0000000071727De22E5E9d8BAf0edAc6f37da032</code>. Para seguir os USDT, o aluno deve examinar os eventos de transferência.</p></div></details>
+<h3>5. Atribuição Bybit e limites da conclusão</h3>
+<p>Para o endereço <code>0xb744cE404b35Dfbf22Bbf256680A5E4374742E82</code>, foram observados:</p>
+<ul><li><strong>Etherscan:</strong> rótulo “ByBit Dep” e descrição “Bybit Deposit Address”. <a href="https://etherscan.io/address/0xb744cE404b35Dfbf22Bbf256680A5E4374742E82" target="_blank" rel="noopener noreferrer">Consultar endereço ↗</a></li><li><strong>Arkham:</strong> título “Bybit Deposit (0xb74)”, descrição “Bybit Deposit Address” e registro da entrada dos 100 USDT pela TX3. <a href="https://arkm.com/explorer/address/0xb744cE404b35Dfbf22Bbf256680A5E4374742E82" target="_blank" rel="noopener noreferrer">Consultar atribuição ↗</a></li></ul>
+<p><strong>Formulação adequada para o gabarito:</strong> “O endereço beneficiário dos 100 USDT é atribuído à Bybit pelo Etherscan e pelo Arkham.”</p><p>Isso sustenta a atribuição do serviço, mas não identifica o titular da conta nem comprova controle comum dos dois endereços investigados.</p>
+<details class="note"><summary>Observação sobre a exibição no TRONSCAN</summary><div class="note-content"><p><strong>Observação sobre o TRONSCAN:</strong> no evento <code>Swap</code>, a interface apresenta <code>destination</code> como <code>TMArB2s6CkJ3rCeSDA6gANQWGmjJfetGDp</code>. Sua conversão Base58 contém os mesmos 20 bytes do endereço Ethereum <code>0x7adcfd21a5c189040d83cdcd43a1a2ae0b96329d</code>. Para reproduzir o exercício, use o endereço Ethereum mostrado em <strong>Method Calling</strong> e confirmado pelo Bridgers Explorer.</p></div></details>
+<p class="date">Consulta realizada em <strong>30/11/2026</strong>, pelas interfaces dos exploradores. Não foram coletadas respostas brutas de APIs.</p>
+</section>
+<footer>Exercício de rastreamento de criptoativos · TRON / Bridgers / Ethereum</footer>
+</main>
+<script>
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function activate(tab,focus=false){tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;});if(focus)tab.focus();}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activate(tabs[next],true);});});
+</script>
+</body>
+</html>

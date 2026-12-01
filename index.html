@@ -633,8 +633,10 @@ function home(){
 <div class="grid4">${st.map(([n,a])=>`<div class="card start"><div class="top"><span class="tag"><i></i>Tron</span><button class="cp" data-copy="${esc(a)}">${IC.copy}<span class="t">Copiar</span></button></div><a href="#/addr/${encodeURIComponent(a)}"><b>${n}</b><span class="addr">${esc(short(a))}</span></a></div>`).join("")}</div></section>
 <section class="blk"><h2>Ferramentas</h2><p class="cap">O que a delegacia tem à mão durante a investigação.</p>
 <div class="grid3">${tools.map(([h,i,n,d])=>`<a class="card tool" href="${h}"><div class="ic">${IC[i]}</div><div><b>${n}</b><span class="d">${d}</span></div></a>`).join("")}</div></section>
-<section class="blk"><div class="card dl"><div class="t"><b>Roteiro do aluno</b><span>Um único PDF com todos os atos. Abre com a senha informada pelo professor.</span></div>
-<div class="chips2"><a class="chip2" href="Roteiro_Completo.pdf" download>${IC.dl}Baixar roteiro completo (PDF)</a></div></div></section>`}
+<section class="blk"><div class="card dl"><div class="t"><b>Material do aluno</b><span>O roteiro com todos os atos e os slides da aula. Os dois abrem com a senha informada pelo professor.</span></div>
+<div class="chips2"><a class="chip2" href="Roteiro_Completo.pdf" download>${IC.dl}Baixar roteiro completo (PDF)</a><a class="chip2" href="Slides_da_Aula.pdf" download>${IC.dl}Baixar slides da aula (PDF)</a></div></div></section>
+<section class="blk"><div class="card dl"><div class="t"><b>Exercício com dados reais</b><span>Rastreamento através de uma bridge: comece por uma transação na TRON e siga os ativos até a Ethereum, usando TRONSCAN, Bridgers Explorer e Etherscan.</span></div>
+<div class="chips2"><a class="chip2" href="Exercicio_Rastreamento_Real.html" target="_blank" rel="noopener">Abrir exercício</a></div></div></section>`}
 function addrPage(a0){const a=findAddr(a0),n=net(a),list=txsOf(a),ci=x=>x.toLowerCase()===a.toLowerCase();
  let usdt=0,nat=0;const natSym=n==="eth"?"ETH":"TRX";
  for(const t of list){const s=ci(t.para)?1:-1;if(t.ativo==="USDT")usdt+=s*t.valor;else nat+=s*t.valor}
